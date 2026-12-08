@@ -4,44 +4,35 @@ import MovieCard from "../../../components/MovieCard";
 import SearchBar from "../../../components/SearchBar";
 import { icons } from "../../../constants/icons";
 import { images } from "../../../constants/images";
-import { fetchMovies } from "../../../services/api";
 import { updateSearchCount } from "../../../services/appwrite";
-import useFetch from "../../../services/useFetch";
+import usePaginatedMovies from "../../../services/usePaginatedMovies";
 
 const Search = () => {
   const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedQuery, setDebouncedQuery] = useState("");
 
   const {
-    data: movies,
+    movies,
     loading: moviesLoading,
+    loadingMore: moviesLoadingMore,
     error: moviesError,
-    refetch: loadMovies,
-    reset,
-  } = useFetch(
-    () =>
-      fetchMovies({
-        query: searchQuery,
-      }),
-    false,
-  );
+    loadMore,
+  } = usePaginatedMovies(debouncedQuery, Boolean(debouncedQuery.trim()));
 
   useEffect(() => {
-    const timeoutId = setTimeout(async () => {
-      if (searchQuery.trim()) {
-        await loadMovies();
-      } else {
-        reset();
-      }
-    }, 500);
+    const timeoutId = setTimeout(
+      () => setDebouncedQuery(searchQuery.trim()),
+      500,
+    );
 
     return () => clearTimeout(timeoutId);
   }, [searchQuery]);
 
   useEffect(() => {
     if (movies?.length > 0 && movies?.[0]) {
-      updateSearchCount(searchQuery, movies[0]);
+      void updateSearchCount(debouncedQuery, movies[0]);
     }
-  }, [movies]);
+  }, [debouncedQuery, movies]);
 
   return (
     <View className="flex-1 bg-primary">
@@ -109,6 +100,17 @@ const Search = () => {
                 {searchQuery.trim() ? "No movies found" : "Search for a movie"}
               </Text>
             </View>
+          ) : undefined
+        }
+        onEndReached={loadMore}
+        onEndReachedThreshold={0.5}
+        ListFooterComponent={
+          moviesLoadingMore ? (
+            <ActivityIndicator
+              size="small"
+              color="#0000ff"
+              className="my-4"
+            />
           ) : undefined
         }
       />

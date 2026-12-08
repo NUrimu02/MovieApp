@@ -1,36 +1,33 @@
 import { Tabs } from "expo-router";
-import { Image, Text, View } from "react-native";
+import { Image, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { icons } from "../../../constants/icons";
 import { images } from "../../../constants/images";
 
-const TabIcon = ({ focused, icon, title }: any) => {
-  if (focused) {
-    return (
-      <View className="relative flex-row w-full flex-1 min-w-[112px] min-h-16 mt-5 justify-center items-center rounded-full overflow-hidden">
-        <Image
-          source={images.highlight}
-          className="absolute top-0 right-0 bottom-0 left-0 w-full h-full"
-          resizeMode="cover"
-        />
-        <Image source={icon} tintColor="#151312" className="size-5" />
-        <Text className="text-secondary text-base font-semibold ml-2">
-          {title}
-        </Text>
-      </View>
-    );
-  }
+const TabIcon = ({ focused, icon }: any) => {
   return (
     <View
-      className="size-full justify-center items-center
-      mt-4 rounded-full"
+      className={`relative w-12 justify-center items-center rounded-xl overflow-hidden ${
+        focused ? "h-10" : "h-12"
+      }`}
     >
-      <Image source={icon} tintColor="#A8B5DB" className="size-5" />
+      {focused && (
+        <Image
+          source={images.highlight}
+          className="absolute inset-0 size-full"
+          resizeMode="cover"
+        />
+      )}
+      <Image
+        source={icon}
+        tintColor={focused ? "#151312" : "#A8B5DB"}
+        className="size-5"
+      />
     </View>
   );
 };
 
-const _Layout = () => {
+const Layout = () => {
   const insets = useSafeAreaInsets();
 
   return (
@@ -38,21 +35,22 @@ const _Layout = () => {
       screenOptions={{
         tabBarShowLabel: false,
         tabBarItemStyle: {
-          width: "100%",
-          height: "100%",
+          flex: 1,
+          height: 64,
           justifyContent: "center",
           alignItems: "center",
+          transform: [{ translateY: 10 }],
         },
         tabBarStyle: {
-          backgroundColor: "#0f0D23",
-          borderRadius: 50,
-          marginHorizontal: 20,
-          marginBottom: insets.bottom + 12,
-          height: 52,
+          backgroundColor: "#111018",
+          borderRadius: 0,
+          margin: 0,
+          paddingBottom: insets.bottom,
+          height: 64 + insets.bottom,
           position: "absolute",
           overflow: "hidden",
-          borderWidth: 1,
-          borderColor: "0f0d23",
+          borderTopWidth: 1,
+          borderTopColor: "#2A2738",
         },
       }}
     >
@@ -62,7 +60,7 @@ const _Layout = () => {
           title: "Home",
           headerShown: false,
           tabBarIcon: ({ focused }) => (
-            <TabIcon focused={focused} icon={icons.home} title="Home" />
+            <TabIcon focused={focused} icon={icons.home} />
           ),
         }}
       />
@@ -72,7 +70,7 @@ const _Layout = () => {
           title: "Search",
           headerShown: false,
           tabBarIcon: ({ focused }) => (
-            <TabIcon focused={focused} icon={icons.search} title="Search" />
+            <TabIcon focused={focused} icon={icons.search} />
           ),
         }}
       />
@@ -82,7 +80,7 @@ const _Layout = () => {
           title: "Saved",
           headerShown: false,
           tabBarIcon: ({ focused }) => (
-            <TabIcon focused={focused} icon={icons.save} title="Saved" />
+            <TabIcon focused={focused} icon={icons.save} />
           ),
         }}
       />
@@ -92,7 +90,7 @@ const _Layout = () => {
           title: "Profile",
           headerShown: false,
           tabBarIcon: ({ focused }) => (
-            <TabIcon focused={focused} icon={icons.person} title="Profile" />
+            <TabIcon focused={focused} icon={icons.person} />
           ),
         }}
       />
@@ -100,4 +98,4 @@ const _Layout = () => {
   );
 };
 
-export default _Layout;
+export default Layout;

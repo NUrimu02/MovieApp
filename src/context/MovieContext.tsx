@@ -23,19 +23,23 @@ export interface MovieItem {
 interface MovieContextValue {
   watchlist: MovieItem[];
   likedMovies: MovieItem[];
+  favoriteMovies: MovieItem[];
   watchedMovies: MovieItem[];
   loading: boolean;
   isInWatchlist: (movieId: number) => boolean;
   isLiked: (movieId: number) => boolean;
+  isFavorite: (movieId: number) => boolean;
   isWatched: (movieId: number) => boolean;
   toggleWatchlist: (movie: MovieItem) => void;
   toggleLiked: (movie: MovieItem) => void;
+  toggleFavorite: (movie: MovieItem) => void;
   toggleWatched: (movie: MovieItem) => void;
 }
 
 interface MoviePreferences {
   watchlist?: MovieItem[];
   likedMovies?: MovieItem[];
+  favoriteMovies?: MovieItem[];
   watchedMovies?: MovieItem[];
 }
 
@@ -45,6 +49,7 @@ export function MovieProvider({ children }: PropsWithChildren) {
   const { user, loading: authLoading } = useAuth();
   const [watchlist, setWatchlist] = useState<MovieItem[]>([]);
   const [likedMovies, setLikedMovies] = useState<MovieItem[]>([]);
+  const [favoriteMovies, setFavoriteMovies] = useState<MovieItem[]>([]);
   const [watchedMovies, setWatchedMovies] = useState<MovieItem[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -57,6 +62,7 @@ export function MovieProvider({ children }: PropsWithChildren) {
       if (!user) {
         setWatchlist([]);
         setLikedMovies([]);
+        setFavoriteMovies([]);
         setWatchedMovies([]);
         setLoading(false);
         return;
@@ -68,6 +74,7 @@ export function MovieProvider({ children }: PropsWithChildren) {
         if (cancelled) return;
         setWatchlist(preferences.watchlist ?? []);
         setLikedMovies(preferences.likedMovies ?? []);
+        setFavoriteMovies(preferences.favoriteMovies ?? []);
         setWatchedMovies(preferences.watchedMovies ?? []);
       } catch (error) {
         console.error("Failed to load movie preferences", error);
@@ -127,6 +134,11 @@ export function MovieProvider({ children }: PropsWithChildren) {
     [toggleList],
   );
 
+  const toggleFavorite = useCallback(
+    (movie: MovieItem) => toggleList(movie, setFavoriteMovies, "favoriteMovies"),
+    [toggleList],
+  );
+
   const toggleWatched = useCallback(
     (movie: MovieItem) => toggleList(movie, setWatchedMovies, "watchedMovies"),
     [toggleList],
@@ -136,23 +148,28 @@ export function MovieProvider({ children }: PropsWithChildren) {
     () => ({
       watchlist,
       likedMovies,
+      favoriteMovies,
       watchedMovies,
       loading,
       isInWatchlist: (movieId: number) => isInList(watchlist, movieId),
       isLiked: (movieId: number) => isInList(likedMovies, movieId),
+      isFavorite: (movieId: number) => isInList(favoriteMovies, movieId),
       isWatched: (movieId: number) => isInList(watchedMovies, movieId),
       toggleWatchlist,
       toggleLiked,
+      toggleFavorite,
       toggleWatched,
     }),
     [
       watchlist,
       likedMovies,
+      favoriteMovies,
       watchedMovies,
       loading,
       isInList,
       toggleWatchlist,
       toggleLiked,
+      toggleFavorite,
       toggleWatched,
     ],
   );

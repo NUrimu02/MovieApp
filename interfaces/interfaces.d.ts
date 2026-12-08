@@ -76,6 +76,53 @@ interface TrendingCardProps {
   index: number;
 }
 
+interface MovieCastMember {
+  id: number;
+  name: string;
+  character: string;
+  profile_path: string | null;
+}
+
+interface MovieCrewMember {
+  id: number;
+  name: string;
+  job: string;
+  profile_path: string | null;
+}
+
+interface MovieCredits {
+  cast: MovieCastMember[];
+  crew: MovieCrewMember[];
+}
+
+interface PersonDetails {
+  id: number;
+  name: string;
+  biography: string;
+  birthday: string | null;
+  place_of_birth: string | null;
+  known_for_department: string;
+  profile_path: string | null;
+}
+
+interface PersonCredit {
+  id: number;
+  media_type: "movie" | "tv";
+  title?: string;
+  name?: string;
+  poster_path: string | null;
+  release_date?: string;
+  first_air_date?: string;
+  vote_average: number;
+  character?: string;
+  job?: string;
+}
+
+interface PersonCredits {
+  cast: PersonCredit[];
+  crew: PersonCredit[];
+}
+
 interface MovieReviews {
   id: string;
   author: string;

@@ -1,8 +1,8 @@
 import { Stack } from "expo-router";
 import { StatusBar } from "react-native";
-import "./globals.css";
 import { AuthProvider } from "../context/AuthContext";
 import { MovieProvider } from "../context/MovieContext";
+import "./globals.css";
 
 export default function RootLayout() {
   return (
@@ -14,6 +14,26 @@ export default function RootLayout() {
           <Stack.Screen name="movies/[id]" options={{ headerShown: false }} />
           <Stack.Screen
             name="movies/[id]/reviews"
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="people/[id]"
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="genres/[id]"
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="production/[id]"
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="profile/[list]"
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="profile/settings"
             options={{ headerShown: false }}
           />
         </Stack>

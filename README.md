@@ -1,340 +1,316 @@
-# \# Movie App
+# My Movie App
 
-# 
+A mobile movie discovery app built with Expo, React Native, Expo Router, TMDB, and Appwrite.
 
-# A mobile movie discovery app built with Expo and React Native. Browse movies, search titles, read reviews, and manage a personal watchlist with Appwrite authentication.
+## Features
 
-# 
+- Browse popular and trending movies
+- Search movies with pagination
+- Movie details, cast, crew, genres, and production companies
+- Genre and production company movie collections
+- User authentication with Appwrite
+- Watchlist, liked, watched, and favorite movie lists
+- User ratings and reviews stored in Appwrite
+- Profile list pages for Likes, Films, and Reviews
+- Responsive dark movie-focused interface
 
-# \## Features
+## Tech stack
 
-# 
+- Expo SDK 58
+- React Native
+- TypeScript
+- Expo Router
+- NativeWind
+- TMDB API
+- Appwrite
 
-# \- Browse latest and trending movies
+## Requirements
 
-# \- Search movies
+- Node.js
+- npm
+- Expo Go or an Expo development build
+- TMDB API access token
+- Appwrite project
 
-# \- View movie details and reviews
+## Installation
 
-# \- Create an account with email and password
+```bash
+git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+cd my-movie-app
+npm install
+npx expo start
+```
 
-# \- Optional Google OAuth support
+## Environment variables
 
-# \- Save movies to a personal watchlist
+Create a local `.env` file from `.env.example`:
 
-# \- Like movies and persist preferences per user
+```env
+EXPO_PUBLIC_MOVIE_API_KEY=
+EXPO_PUBLIC_APPWRITE_PROJECT_ID=
+EXPO_PUBLIC_APPWRITE_DATABASE_ID=
+EXPO_PUBLIC_APPWRITE_COLLECTION_ID=
+EXPO_PUBLIC_APPWRITE_REVIEWS_COLLECTION_ID=
+```
 
-# \- Responsive mobile-first UI
+Never commit `.env`. It is excluded by `.gitignore`.
 
-# 
+## Appwrite setup
 
-# \## Tech Stack
+Create an Appwrite project and add the application platform:
 
-# 
+```text
+com.mymovieapp
+```
 
-# \- Expo SDK 58
+Create one database with these collections.
 
-# \- React Native
+### Trending collection
 
-# \- Expo Router
+Attributes:
 
-# \- TypeScript
+```text
+searchTerm   String
+movie_id     Integer
+count        Integer
+title        String
+poster_url   String
+```
 
-# \- NativeWind
+Add an equal index for `movie_id`.
 
-# \- TMDB API
+### Reviews collection
 
-# \- Appwrite Authentication and Account Preferences
+Attributes:
 
-# 
+```text
+userName   String
+user_id    String
+movie_id   Integer
+rating     Integer
+content    String
+```
 
-# \## Requirements
+Recommended permissions:
 
-# 
+- Read: Any
+- Create: Users
+- Update/Delete: document owner
 
-# \- Node.js
+Add equal indexes for:
 
-# \- npm
+- `user_id`
+- `movie_id`
 
-# \- Expo-compatible device or emulator
+## Commands
 
-# \- TMDB API credentials
+Start development server:
 
-# \- Appwrite project
+```bash
+npx expo start
+```
 
-# 
+Run type checking:
 
-# \## Installation
+```bash
+npx tsc --noEmit
+```
 
-# 
+Run linting:
 
-# Clone the repository and install dependencies:
+```bash
+npx expo lint
+```
 
-# 
+## Project structure
 
-# ```bash
+```text
+src/app/                 Expo Router screens
+src/context/             Authentication and movie preferences
+components/              Reusable UI components
+services/api.ts          TMDB API requests
+services/appwrite/       Appwrite client, trending, and review services
+constants/               Assets and colors
+interfaces/              Shared TypeScript interfaces
+assets/                  Images and icons
+```
 
-# git clone https://github.com/YOUR\_USERNAME/my-movie-app.git
+## Security notes
 
-# cd my-movie-app
+- Do not commit `.env` files.
+- Do not commit Appwrite API keys or private credentials.
+- Expo public environment variables are bundled into the client application.
+- Configure Appwrite permissions carefully before deploying.
 
-# npm install
+## License
 
-# ```
+This project is for portfolio and educational purposes.
+# My Movie App
 
-# 
+A mobile movie discovery app built with Expo and React Native. Browse movies, search titles, read reviews, and manage a personal watchlist with Appwrite authentication.
 
-# Create your local environment file:
+## Features
 
-# 
+- Browse latest and trending movies
+- Search movies
+- View movie details and reviews
+- Create an account with email and password
+- Optional Google OAuth support
+- Save movies to a personal watchlist
+- Like movies and persist preferences per user
+- Responsive mobile-first UI
 
-# ```bash
+## Tech Stack
 
-# copy .env.example .env
+- Expo SDK 58
+- React Native
+- Expo Router
+- TypeScript
+- NativeWind
+- TMDB API
+- Appwrite Authentication and Account Preferences
 
-# ```
+## Requirements
 
-# 
+- Node.js
+- npm
+- Expo-compatible device or emulator
+- TMDB API credentials
+- Appwrite project
 
-# Add your credentials to `.env`:
+## Installation
 
-# 
+Clone the repository and install dependencies:
 
-# ```env
+```bash
+git clone https://github.com/YOUR_USERNAME/my-movie-app.git
+cd my-movie-app
+npm install
+```
 
-# EXPO\_PUBLIC\_MOVIE\_API\_KEY=your\_tmdb\_api\_key
+Create your local environment file:
 
-# EXPO\_PUBLIC\_APPWRITE\_PROJECT\_ID=your\_appwrite\_project\_id
+```bash
+copy .env.example .env
+```
 
-# EXPO\_PUBLIC\_APPWRITE\_DATABASE\_ID=your\_appwrite\_database\_id
+Add your credentials to `.env`:
 
-# EXPO\_PUBLIC\_APPWRITE\_COLLECTION\_ID=your\_appwrite\_collection\_id
+```env
+EXPO_PUBLIC_MOVIE_API_KEY=your_tmdb_api_key
+EXPO_PUBLIC_APPWRITE_PROJECT_ID=your_appwrite_project_id
+EXPO_PUBLIC_APPWRITE_DATABASE_ID=your_appwrite_database_id
+EXPO_PUBLIC_APPWRITE_COLLECTION_ID=your_appwrite_collection_id
+```
 
-# ```
+Never commit `.env`.
 
-# 
+## Appwrite Setup
 
-# Never commit `.env`.
+1. Create or restore an Appwrite project.
+2. Add Android platform with package name `com.mymovieapp`.
+3. Add iOS platform with bundle identifier `com.mymovieapp`.
+4. Enable Email/Password authentication.
+5. Enable Google OAuth only if Google credentials are configured.
+6. Create a database and search analytics collection.
+7. Add these collection attributes:
+   - `searchTerm`
+   - `movie_id`
+   - `count`
+   - `title`
+   - `poster_url`
+8. Add the database and collection IDs to `.env`.
 
-# 
+Movie watchlists and liked movies are stored in Appwrite Account Preferences for each authenticated user.
 
-# \## Appwrite Setup
+## Running the App
 
-# 
+Start the Expo development server:
 
-# 1\. Create or restore an Appwrite project.
+```bash
+npx expo start
+```
 
-# 2\. Add Android platform with package name `com.mymovieapp`.
+Clear Expo cache if configuration changes are not detected:
 
-# 3\. Add iOS platform with bundle identifier `com.mymovieapp`.
+```bash
+npx expo start -c
+```
 
-# 4\. Enable Email/Password authentication.
+Run checks:
 
-# 5\. Enable Google OAuth only if Google credentials are configured.
+```bash
+npx tsc --noEmit
+npx expo lint
+```
 
-# 6\. Create a database and search analytics collection.
+## Project Structure
 
-# 7\. Add these collection attributes:
+```text
+src/app/          Expo Router screens
+src/context/      Authentication and movie state
+components/       Reusable UI components
+services/         TMDB and Appwrite services
+constants/        Images and icons
+assets/           App images, icons, and fonts
+```
 
-# &#x20;  - `searchTerm`
+## License
 
-# &#x20;  - `movie\_id`
+This project is created for learning and portfolio purposes.
+# Welcome to your Expo app 👋
 
-# &#x20;  - `count`
+This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 
-# &#x20;  - `title`
+## Get started
 
-# &#x20;  - `poster\_url`
+1. Install dependencies
 
-# 8\. Add the database and collection IDs to `.env`.
+   ```bash
+   npm install
+   ```
 
-# 
+2. Start the app
 
-# Movie watchlists and liked movies are stored in Appwrite Account Preferences for each authenticated user.
+   ```bash
+   npx expo start
+   ```
 
-# 
+In the output, you'll find options to open the app in a
 
-# \## Running the App
+- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
+- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
+- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
+- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
 
-# 
+You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
 
-# Start the Expo development server:
+## Get a fresh project
 
-# 
+When you're ready, run:
 
-# ```bash
+```bash
+npm run reset-project
+```
 
-# npx expo start
+This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
 
-# ```
+### Other setup steps
 
-# 
+- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
+- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
+- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
 
-# Clear Expo cache if configuration changes are not detected:
+## Learn more
 
-# 
+To learn more about developing your project with Expo, look at the following resources:
 
-# ```bash
+- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
+- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
 
-# npx expo start -c
+## Join the community
 
-# ```
+Join our community of developers creating universal apps.
 
-# 
-
-# Run checks:
-
-# 
-
-# ```bash
-
-# npx tsc --noEmit
-
-# npx expo lint
-
-# ```
-
-# 
-
-# \## Project Structure
-
-# 
-
-# ```text
-
-# src/app/          Expo Router screens
-
-# src/context/      Authentication and movie state
-
-# components/       Reusable UI components
-
-# services/         TMDB and Appwrite services
-
-# constants/        Images and icons
-
-# assets/           App images, icons, and fonts
-
-# ```
-
-# 
-
-# \## License
-
-# 
-
-# This project is created for learning and portfolio purposes.
-
-# \# Welcome to your Expo app 👋
-
-# 
-
-# This is an \[Expo](https://expo.dev) project created with \[`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
-
-# 
-
-# \## Get started
-
-# 
-
-# 1\. Install dependencies
-
-# 
-
-# &#x20;  ```bash
-
-# &#x20;  npm install
-
-# &#x20;  ```
-
-# 
-
-# 2\. Start the app
-
-# 
-
-# &#x20;  ```bash
-
-# &#x20;  npx expo start
-
-# &#x20;  ```
-
-# 
-
-# In the output, you'll find options to open the app in a
-
-# 
-
-# \- \[development build](https://docs.expo.dev/develop/development-builds/introduction/)
-
-# \- \[Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-
-# \- \[iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-
-# \- \[Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-# 
-
-# You can start developing by editing the files inside the \*\*app\*\* directory. This project uses \[file-based routing](https://docs.expo.dev/router/introduction).
-
-# 
-
-# \## Get a fresh project
-
-# 
-
-# When you're ready, run:
-
-# 
-
-# ```bash
-
-# npm run reset-project
-
-# ```
-
-# 
-
-# This command will move the starter code to the \*\*app-example\*\* directory and create a blank \*\*app\*\* directory where you can start developing.
-
-# 
-
-# \### Other setup steps
-
-# 
-
-# \- To set up ESLint for linting, run `npx expo lint`, or follow our guide on \["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-
-# \- If you'd like to set up unit testing, follow our guide on \["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-
-# \- Learn more about the TypeScript setup in this template in our guide on \["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-# 
-
-# \## Learn more
-
-# 
-
-# To learn more about developing your project with Expo, look at the following resources:
-
-# 
-
-# \- \[Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our \[guides](https://docs.expo.dev/guides).
-
-# \- \[Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-# 
-
-# \## Join the community
-
-# 
-
-# Join our community of developers creating universal apps.
-
-# 
-
-# \- \[Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-
-# \- \[Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
-
-
-
+- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
+- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
